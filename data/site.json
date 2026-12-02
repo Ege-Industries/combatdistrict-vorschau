@@ -1,0 +1,585 @@
+{
+  "rev": 0,
+  "studio": {
+    "name": "Combat District",
+    "slogan": "No risk, no story.",
+    "street": "Adresse folgt",
+    "zip": "",
+    "city": "Rhein-Neckar",
+    "phone": "",
+    "phoneDisplay": "Nummer folgt",
+    "whatsapp": "",
+    "email": "info@combat-district.de",
+    "instagram": "https://www.instagram.com/",
+    "instagramHandle": "@combatdistrict",
+    "tiktok": "",
+    "mapsUrl": "",
+    "hours": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "from": "16:00",
+        "to": "22:00"
+      },
+      {
+        "days": [
+          6
+        ],
+        "from": "10:00",
+        "to": "15:00"
+      }
+    ]
+  },
+  "launch": {
+    "open": false,
+    "auto": true,
+    "date": "2027-02-06",
+    "time": "12:00",
+    "spotsTotal": 100,
+    "spotsTaken": 0,
+    "eventTitle": "Grand Opening",
+    "eventText": "Tür auf, Musik an, Handschuhe an. Schnuppertraining in allen Disziplinen, Showkampf, Gründer-Preise vor Ort. Bring deine Leute mit.",
+    "ticker": [
+      "GRAND OPENING",
+      "GRÜNDER-PREISE NUR BIS ZUR ERÖFFNUNG",
+      "PROBETRAINING JETZT RESERVIEREN",
+      "NO RISK, NO STORY",
+      "MMA · BOXEN · KICKBOXEN · MUAY THAI · GRAPPLING · KIDS"
+    ],
+    "perks": [
+      "Gründer-Preis für die ganze Laufzeit",
+      "Keine Aufnahmegebühr",
+      "Probetraining in der Eröffnungswoche",
+      "Platz in der ersten Crew"
+    ]
+  },
+  "hero": {
+    "pre": {
+      "kicker": "Neues Kampfsport-Gym",
+      "title": "Dein Kapitel beginnt hier.",
+      "text": "MMA, Boxen, Kickboxen, Muay Thai, Grappling und Kids. Ein Gym von Kämpfern für alle, die mehr wollen als Gerätetraining."
+    },
+    "post": {
+      "kicker": "Kampfsport-Gym",
+      "title": "No risk, no story.",
+      "text": "MMA, Boxen, Kickboxen, Muay Thai, Grappling und Kids. Komm vorbei, das erste Training geht auf uns."
+    },
+    "media": "",
+    "poster": ""
+  },
+  "ticker": [
+    "PROBETRAINING GRATIS",
+    "NO RISK, NO STORY",
+    "MMA · BOXEN · KICKBOXEN · MUAY THAI · GRAPPLING · KIDS",
+    "MITGLIED WERDEN IN 3 MINUTEN"
+  ],
+  "disciplines": [
+    {
+      "id": "mma",
+      "name": "MMA",
+      "sub": "Mixed Martial Arts",
+      "color": "#5de3e6",
+      "tagline": "Stehen. Clinchen. Boden. Alles.",
+      "text": "Die Königsklasse: Schlag- und Tritttechniken, Takedowns und Bodenkampf in einem Training. Wir bauen dich Schritt für Schritt auf, vom ersten Jab bis zum ersten Sparring.",
+      "points": [
+        "Striking, Ringen und Bodenkampf",
+        "Für Anfänger und Fortgeschrittene",
+        "Sparring nur, wenn du willst"
+      ],
+      "for": [
+        "Anfänger",
+        "Fortgeschrittene",
+        "Wettkampf"
+      ],
+      "intensity": 5,
+      "photo": ""
+    },
+    {
+      "id": "boxen",
+      "name": "Boxen",
+      "sub": "Boxing",
+      "color": "#ffffff",
+      "tagline": "Hände hoch. Kinn runter.",
+      "text": "Saubere Technik, Beinarbeit und Kondition. Boxen macht dich schnell, fit und ruhig im Kopf.",
+      "points": [
+        "Technik, Pratzen, Sandsack",
+        "Kondition wie ein Profi",
+        "Partnerübungen statt Prügelei"
+      ],
+      "for": [
+        "Anfänger",
+        "Fortgeschrittene"
+      ],
+      "intensity": 4,
+      "photo": ""
+    },
+    {
+      "id": "kickboxen",
+      "name": "Kickboxen",
+      "sub": "Kickboxing / K1",
+      "color": "#8fb8ff",
+      "tagline": "Fäuste, Füße, Knie.",
+      "text": "Kombinationen aus Hand- und Beintechniken, schnell und explosiv. Perfekt, um Kraft, Ausdauer und Selbstvertrauen aufzubauen.",
+      "points": [
+        "K1-Regeln und Kombinationen",
+        "Ganzkörper-Workout",
+        "Für Frauen und Männer"
+      ],
+      "for": [
+        "Anfänger",
+        "Fortgeschrittene"
+      ],
+      "intensity": 4,
+      "photo": ""
+    },
+    {
+      "id": "muaythai",
+      "name": "Muay Thai",
+      "sub": "Thaiboxen",
+      "color": "#3fd6b0",
+      "tagline": "Die Kunst der acht Gliedmaßen.",
+      "text": "Ellbogen, Knie, Clinch. Thaiboxen ist hart, ehrlich und unglaublich effektiv. Wir trainieren traditionell und modern.",
+      "points": [
+        "Clinch, Knie, Ellbogen",
+        "Pratzenarbeit mit Coach",
+        "Traditionelle Techniken"
+      ],
+      "for": [
+        "Anfänger",
+        "Fortgeschrittene"
+      ],
+      "intensity": 5,
+      "photo": ""
+    },
+    {
+      "id": "grappling",
+      "name": "Grappling",
+      "sub": "BJJ / No-Gi",
+      "color": "#7fe7ff",
+      "tagline": "Kontrolle schlägt Kraft.",
+      "text": "Bodenkampf ohne Schläge: Würfe, Positionen, Hebel und Würger. Technik vor Kraft, darum perfekt für jedes Alter und jede Statur.",
+      "points": [
+        "Positionen und Escapes",
+        "Hebel und Würger",
+        "Rollen in jedem Training"
+      ],
+      "for": [
+        "Anfänger",
+        "Fortgeschrittene"
+      ],
+      "intensity": 4,
+      "photo": ""
+    },
+    {
+      "id": "kids",
+      "name": "Kids & Teens",
+      "sub": "6 bis 15 Jahre",
+      "color": "#ffe36b",
+      "tagline": "Stark werden. Fair bleiben.",
+      "text": "Spielerisch Kampfsport lernen: Koordination, Selbstvertrauen, Respekt und Disziplin. In kleinen Gruppen nach Alter getrennt.",
+      "points": [
+        "Gruppen nach Alter",
+        "Selbstbewusstsein und Respekt",
+        "Ohne Kopftreffer"
+      ],
+      "for": [
+        "Kids 6–10",
+        "Teens 11–15"
+      ],
+      "intensity": 2,
+      "photo": ""
+    },
+    {
+      "id": "ladies",
+      "name": "Ladies Fight",
+      "sub": "Nur für Frauen",
+      "color": "#ff9ad5",
+      "tagline": "Dein Raum. Deine Regeln.",
+      "text": "Kickboxen und Selbstverteidigung nur für Frauen. Kein Druck, keine Blicke, nur gutes Training und eine starke Gruppe.",
+      "points": [
+        "Nur für Frauen",
+        "Kickboxen und Selbstverteidigung",
+        "Alle Fitnesslevel"
+      ],
+      "for": [
+        "Anfängerinnen",
+        "Fortgeschrittene"
+      ],
+      "intensity": 3,
+      "photo": ""
+    },
+    {
+      "id": "athletik",
+      "name": "Fight Athletik",
+      "sub": "Kraft & Kondition",
+      "color": "#c9ff6b",
+      "tagline": "Gebaut für Runde fünf.",
+      "text": "Kraft, Schnelligkeit und Ausdauer wie im Fight Camp. Zirkel, Kettlebells, Seilspringen, Sprints. Kein Kampfsport nötig.",
+      "points": [
+        "Zirkeltraining",
+        "Kraft und Explosivität",
+        "Ohne Kampfsport-Erfahrung"
+      ],
+      "for": [
+        "Alle"
+      ],
+      "intensity": 4,
+      "photo": ""
+    }
+  ],
+  "schedule": [
+    {
+      "id": "s01",
+      "day": 1,
+      "start": "17:00",
+      "end": "18:00",
+      "disc": "kids",
+      "title": "Kids",
+      "level": "6–10 J."
+    },
+    {
+      "id": "s02",
+      "day": 1,
+      "start": "18:15",
+      "end": "19:30",
+      "disc": "kickboxen",
+      "title": "Kickboxen",
+      "level": "Alle Level"
+    },
+    {
+      "id": "s03",
+      "day": 1,
+      "start": "19:45",
+      "end": "21:15",
+      "disc": "mma",
+      "title": "MMA",
+      "level": "Alle Level"
+    },
+    {
+      "id": "s04",
+      "day": 2,
+      "start": "17:00",
+      "end": "18:00",
+      "disc": "kids",
+      "title": "Teens",
+      "level": "11–15 J."
+    },
+    {
+      "id": "s05",
+      "day": 2,
+      "start": "18:15",
+      "end": "19:30",
+      "disc": "boxen",
+      "title": "Boxen",
+      "level": "Alle Level"
+    },
+    {
+      "id": "s06",
+      "day": 2,
+      "start": "19:45",
+      "end": "21:00",
+      "disc": "grappling",
+      "title": "Grappling No-Gi",
+      "level": "Alle Level"
+    },
+    {
+      "id": "s07",
+      "day": 3,
+      "start": "17:30",
+      "end": "18:30",
+      "disc": "ladies",
+      "title": "Ladies Fight",
+      "level": "Nur Frauen"
+    },
+    {
+      "id": "s08",
+      "day": 3,
+      "start": "18:45",
+      "end": "20:00",
+      "disc": "muaythai",
+      "title": "Muay Thai",
+      "level": "Alle Level"
+    },
+    {
+      "id": "s09",
+      "day": 3,
+      "start": "20:15",
+      "end": "21:15",
+      "disc": "athletik",
+      "title": "Fight Athletik",
+      "level": "Alle"
+    },
+    {
+      "id": "s10",
+      "day": 4,
+      "start": "17:00",
+      "end": "18:00",
+      "disc": "kids",
+      "title": "Kids",
+      "level": "6–10 J."
+    },
+    {
+      "id": "s11",
+      "day": 4,
+      "start": "18:15",
+      "end": "19:30",
+      "disc": "kickboxen",
+      "title": "Kickboxen",
+      "level": "Alle Level"
+    },
+    {
+      "id": "s12",
+      "day": 4,
+      "start": "19:45",
+      "end": "21:15",
+      "disc": "mma",
+      "title": "MMA",
+      "level": "Fortgeschrittene"
+    },
+    {
+      "id": "s13",
+      "day": 5,
+      "start": "17:30",
+      "end": "18:45",
+      "disc": "boxen",
+      "title": "Boxen",
+      "level": "Alle Level"
+    },
+    {
+      "id": "s14",
+      "day": 5,
+      "start": "19:00",
+      "end": "20:30",
+      "disc": "mma",
+      "title": "Open Mat / Sparring",
+      "level": "Ab 16"
+    },
+    {
+      "id": "s15",
+      "day": 6,
+      "start": "10:30",
+      "end": "11:30",
+      "disc": "kids",
+      "title": "Kids & Teens",
+      "level": "6–15 J."
+    },
+    {
+      "id": "s16",
+      "day": 6,
+      "start": "12:00",
+      "end": "13:30",
+      "disc": "muaythai",
+      "title": "Muay Thai",
+      "level": "Alle Level"
+    }
+  ],
+  "cancellations": [],
+  "prices": {
+    "durations": [
+      1,
+      12,
+      24
+    ],
+    "plans": [
+      {
+        "id": "full",
+        "name": "Full District",
+        "desc": "Alle Kurse, alle Disziplinen, freies Training zu allen Öffnungszeiten.",
+        "features": [
+          "Alle Kampfsport-Kurse",
+          "Fight Athletik inklusive",
+          "Open Mat und Sparring",
+          "Freies Training"
+        ],
+        "prices": {
+          "1": 79,
+          "12": 59,
+          "24": 49
+        },
+        "founding": {
+          "1": 59,
+          "12": 45,
+          "24": 39
+        },
+        "featured": true,
+        "kids": false
+      },
+      {
+        "id": "striker",
+        "name": "Striker",
+        "desc": "Boxen, Kickboxen und Muay Thai.",
+        "features": [
+          "Boxen, Kickboxen, Muay Thai",
+          "Fight Athletik inklusive",
+          "Freies Training"
+        ],
+        "prices": {
+          "1": 65,
+          "12": 49,
+          "24": 42
+        },
+        "founding": {
+          "1": 49,
+          "12": 39,
+          "24": 35
+        },
+        "featured": false,
+        "kids": false
+      },
+      {
+        "id": "kids",
+        "name": "Kids & Teens",
+        "desc": "Für 6 bis 15 Jahre, zwei Trainings pro Woche.",
+        "features": [
+          "Kids- und Teens-Kurse",
+          "Kleine Gruppen",
+          "Geschwisterrabatt möglich"
+        ],
+        "prices": {
+          "1": 45,
+          "12": 35,
+          "24": 32
+        },
+        "founding": {
+          "1": 39,
+          "12": 29,
+          "24": 27
+        },
+        "featured": false,
+        "kids": true
+      }
+    ],
+    "joinFee": 39,
+    "joinFeeFounding": 0,
+    "extras": [
+      {
+        "label": "Erstes Probetraining",
+        "value": "Kostenlos"
+      },
+      {
+        "label": "Aufnahmegebühr (einmalig)",
+        "value": "39 €"
+      },
+      {
+        "label": "Personal Training",
+        "value": "Auf Anfrage"
+      },
+      {
+        "label": "10er-Karte (ohne Vertrag)",
+        "value": "Vor Ort"
+      }
+    ]
+  },
+  "coaches": [
+    {
+      "name": "Kivanc Pürgül",
+      "role": "Gründer · Head Coach",
+      "photo": "",
+      "text": "Kivanc hat Combat District gegründet, um ein Gym zu bauen, in dem jeder seine eigene Geschichte schreiben kann: vom ersten Training bis in den Ring.",
+      "stats": [
+        {
+          "k": "Disziplinen",
+          "v": "Trägt Kivanc im Admin ein"
+        },
+        {
+          "k": "Lizenzen",
+          "v": "Trägt Kivanc im Admin ein"
+        }
+      ]
+    },
+    {
+      "name": "Mia Zink",
+      "role": "Gründerin · Trainerin",
+      "photo": "assets/img/team/mia.jpg",
+      "text": "Mia bringt Struktur ins District: Kindertraining, Organisation und ein Auge für jeden, der neu dazukommt.",
+      "stats": [
+        {
+          "k": "Schwerpunkt",
+          "v": "Kids & Teens, Organisation"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "title": "Von Kämpfern gebaut.",
+    "intro": "Combat District ist ein neues Kampfsport-Gym. Kein Fitnessstudio mit Sandsack in der Ecke, sondern ein Ort, an dem Technik, Respekt und harte Arbeit zählen.",
+    "mission": "Jeder, der durch unsere Tür kommt, soll stärker rausgehen, als er reingekommen ist. Körperlich und im Kopf.",
+    "values": [
+      {
+        "t": "Respekt",
+        "d": "Egal ob erster Tag oder zehntes Jahr: Hier wird niemand ausgelacht."
+      },
+      {
+        "t": "Technik",
+        "d": "Saubere Grundlagen vor harten Treffern. Sicher trainieren, schnell besser werden."
+      },
+      {
+        "t": "Familie",
+        "d": "Kleine Gruppen, Coaches, die deinen Namen kennen, eine Crew, die dich pusht."
+      }
+    ]
+  },
+  "gallery": [],
+  "photos": {
+    "team": "",
+    "location": ""
+  },
+  "faq": [
+    {
+      "q": "Wann eröffnet Combat District?",
+      "a": "Der Termin steht oben auf der Seite. Probetrainings für die Eröffnungswoche kannst du schon jetzt reservieren.",
+      "when": "pre"
+    },
+    {
+      "q": "Was ist ein Gründer-Platz?",
+      "a": "Wer vor der Eröffnung Mitglied wird, bekommt den Gründer-Preis für die ganze Vertragslaufzeit und zahlt keine Aufnahmegebühr. Die Plätze sind begrenzt.",
+      "when": "pre"
+    },
+    {
+      "q": "Ich habe null Erfahrung. Geht das?",
+      "a": "Genau dafür sind die Kurse da. Die meisten fangen bei null an. Die Coaches zeigen dir alles Schritt für Schritt.",
+      "when": "all"
+    },
+    {
+      "q": "Was muss ich zum Probetraining mitbringen?",
+      "a": "Sportkleidung, Getränk und ein Handtuch. Handschuhe und Schoner kannst du dir am Anfang bei uns leihen.",
+      "when": "all"
+    },
+    {
+      "q": "Muss ich sparren?",
+      "a": "Nein. Sparring ist freiwillig und erst, wenn du und dein Coach es für richtig halten.",
+      "when": "all"
+    },
+    {
+      "q": "Ab welchem Alter?",
+      "a": "Kids ab 6 Jahren, Teens ab 11. Erwachsenenkurse ab 16 Jahren, unter 18 mit Unterschrift der Eltern.",
+      "when": "all"
+    },
+    {
+      "q": "Wie kündige ich?",
+      "a": "Online über den Button „Vertrag kündigen“ unten auf jeder Seite, per E-Mail oder schriftlich. Nach der Mindestlaufzeit ist der Vertrag monatlich kündbar.",
+      "when": "all"
+    }
+  ],
+  "contract": {
+    "minAge": 16,
+    "creditorId": "DE00ZZZ00000000000",
+    "company": "Combat District",
+    "noticeText": "Mindestlaufzeit wie gewählt. Danach verlängert sich die Mitgliedschaft auf unbestimmte Zeit und ist jederzeit mit einer Frist von einem Monat kündbar. Flex-Tarif: monatlich kündbar.",
+    "terms": "Platzhalter: Hier stehen die Vertragsbedingungen des Gyms. Bitte vor dem Start von einer Anwältin oder einem Anwalt prüfen lassen."
+  },
+  "legal": {
+    "owner": "Kivanc Pürgül",
+    "company": "Combat District",
+    "street": "Adresse folgt",
+    "zipCity": "",
+    "phone": "",
+    "email": "info@combat-district.de",
+    "vat": ""
+  }
+}

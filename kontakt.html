@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de" class="js-wait">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kontakt & Anfahrt · Combat District</title>
+<meta name="description" content="So erreichst du Combat District: Adresse, Öffnungszeiten, WhatsApp, Instagram, Telefon und Kontaktformular.">
+<meta property="og:title" content="Kontakt & Anfahrt · Combat District">
+<meta property="og:description" content="So erreichst du Combat District: Adresse, Öffnungszeiten, WhatsApp, Instagram, Telefon und Kontaktformular.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="theme-color" content="#050607">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="sub" data-page="kontakt">
+<main>
+<section class="contact scr" id="kontakt">
+  <div class="ctc-a">
+    <div class="sh"><span class="sign">KONTAKT</span><span class="sh-k mono">Anfahrt</span></div>
+    <h1 class="ctc-h"><span class="js-street">Adresse folgt</span><small class="js-city"></small></h1>
+    <div class="ctc-status mono" id="ctcStatus"></div>
+    <table class="hours" id="hours"></table>
+    <div class="ctc-btns">
+      <a class="soc-chip soc-wa js-wa" href="#" target="_blank" rel="noopener"><i data-ico="wa"></i><span>WhatsApp</span></a>
+      <a class="soc-chip soc-ig js-ig" href="#" target="_blank" rel="noopener"><i data-ico="ig"></i><span>Instagram</span></a>
+      <a class="soc-chip soc-tel js-tel" href="#"><i data-ico="tel"></i><span>Anrufen</span></a>
+      <a class="btn btn-cy" id="routeBtn" href="#" target="_blank" rel="noopener">Route</a>
+    </div>
+  </div>
+</section>
+<section class="contact-form scr" id="schreiben">
+  <form class="contract msg-form no-mbar" id="msgForm" novalidate>
+    <div class="ct-top mono"><span>NACHRICHT</span><span>ANTWORT MEIST AM SELBEN TAG</span></div>
+    <h2 class="ct-h">Schreib uns</h2>
+    <div class="ct-fields">
+      <label class="ct-f"><span class="mono">NAME</span><input name="name" autocomplete="name" required maxlength="80"></label>
+      <label class="ct-f"><span class="mono">E-MAIL</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+      <label class="ct-f w2"><span class="mono">BETREFF</span><input name="subject" maxlength="120" placeholder="Probetraining, Mitgliedschaft, Kooperation …"></label>
+      <label class="ct-f w2"><span class="mono">NACHRICHT</span><textarea name="msg" required maxlength="2000" rows="4"></textarea></label>
+    </div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="ct-consent"><input type="checkbox" name="consent" required> <span>Ich bin einverstanden, dass Combat District meine Angaben zur Beantwortung verarbeitet. <a href="datenschutz.html" target="_blank">Datenschutz</a></span></label>
+    <div class="ct-err mono" id="msgErr" role="alert"></div>
+    <div class="ct-go-row"><button class="btn btn-cy ct-go" type="submit">Nachricht senden <i data-ico="arr"></i></button></div>
+    <div class="ct-done" id="msgDone" hidden><b>Angekommen.</b><p id="msgDoneTxt">Wir melden uns so schnell wie möglich.</p></div>
+  </form>
+</section>
+</main>
+<noscript><style>.js-wait [data-when]{visibility:visible}</style><p style="padding:2rem;color:#fff">Bitte JavaScript aktivieren.</p></noscript>
+<script type="module" src="assets/js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="de" class="js-wait">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Combat District – Kampfsport-Gym · MMA, Boxen, Kickboxen, Muay Thai, Grappling, Kids</title>
+<meta name="description" content="Combat District: MMA, Boxen, Kickboxen, Muay Thai, Grappling, Ladies Fight und Kids. Probetraining online buchen, Mitgliedschaft online abschließen. No risk, no story.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Combat District – No risk, no story.">
+<meta property="og:description" content="Kampfsport-Gym: MMA, Boxen, Kickboxen, Muay Thai, Grappling, Kids. Erstes Probetraining gratis.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#050607">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body class="is-loading">
+
+<div class="boot" id="boot" aria-hidden="true">
+  <img class="boot-logo" src="assets/img/logo.png" alt="">
+  <div class="boot-bar"><i id="bootBar"></i></div>
+  <div class="boot-meta mono"><span>ENTERING THE DISTRICT</span><span id="bootPct">000%</span></div>
+</div>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-media" id="heroMedia" aria-hidden="true"><div class="hm-ph"><i></i><i></i><i></i></div></div>
+  <div class="hero-fence" aria-hidden="true"></div>
+  <div class="hero-scan" aria-hidden="true"></div>
+  <div class="hero-k mono"><span class="sign">BLOCK 00</span><span data-when="pre" class="js-hk-pre">Neues Kampfsport-Gym</span><span data-when="post" class="js-hk-post">Kampfsport-Gym</span><span class="js-city hk-city"></span></div>
+  <h1 class="hero-logo"><span class="wt" data-warp=".52" data-fit data-max="300" data-maxvh=".33">COMBAT DISTRICT</span></h1>
+  <p class="hero-tag mono"><span>NO RISK,</span> <span>NO STORY.</span></p>
+  <div class="hero-stage" id="heroStage" aria-hidden="true"></div>
+  <canvas class="bag-canvas" id="bagCanvas" aria-label="3D-Boxsack zum Draufhauen"></canvas>
+  <div class="bag-hint" id="bagHint" aria-hidden="true">
+    <span class="bk-ring"></span><span class="bk-ring"></span><span class="bk-ring"></span>
+    <svg class="bk-cross" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M50 0v18M50 82v18M0 50h18M82 50h18"/></svg>
+    <b class="bk-txt mono"><span class="d">KLICK</span><span class="m">TIPP</span> DRAUF</b>
+  </div>
+  <div class="bag-hud mono" id="bagHud">
+    <div class="bh-top"><span>RISK LEVEL</span><button class="bh-snd" id="sndBtn" aria-pressed="true" title="Ton an/aus">♪</button></div>
+    <div class="bh-big"><b id="hudN">000</b><small>N</small></div>
+    <div class="bh-meter"><i id="hudMeter"></i></div>
+    <div class="bh-row"><span>HITS <b id="hudHits">00</b></span><span>MAX <b id="hudMax">000</b></span></div>
+    <div class="bh-rank" id="hudRank">—</div>
+  </div>
+  <div class="bag-combo" id="bagCombo"></div>
+  <div class="bag-dmg" id="bagDmg"></div>
+
+  <div class="hero-info">
+    <div data-when="pre" class="hero-lead"><p class="hl-t" id="heroPreTitle"></p><p class="hl-x" id="heroPreText"></p></div>
+    <div data-when="pre" class="hero-count">
+      <div class="hc-k mono"><span class="dot"></span>GRAND OPENING · <b id="hcDate">—</b></div>
+      <div class="hc-clock" id="hcClock" aria-live="off">
+        <div><b data-u="d">00</b><span>Tage</span></div><i>:</i><div><b data-u="h">00</b><span>Std</span></div><i>:</i><div><b data-u="m">00</b><span>Min</span></div><i>:</i><div><b data-u="s">00</b><span>Sek</span></div>
+      </div>
+      <div class="hc-spots mono"><b id="hcSpots">100</b> von <span id="hcSpotsT">100</span> Gründer-Plätzen frei<i class="hc-bar"><i id="hcBar"></i></i></div>
+    </div>
+    <div data-when="post" class="hero-live">
+      <p class="hl-t" id="heroPostTitle">No risk, no story.</p>
+      <p class="hl-x" id="heroPostText"></p>
+      <div class="hl-status mono" id="heroStatus"></div>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a class="btn btn-cy btn-xl" href="#probetraining"><span data-when="pre">Probetraining reservieren</span><span data-when="post">Probetraining gratis</span> <i data-ico="arr"></i></a>
+    <a class="btn btn-line btn-xl" href="mitglied-werden.html"><span data-when="pre">Gründer-Platz sichern</span><span data-when="post">Mitglied werden</span></a>
+    <a class="soc-chip soc-wa js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><i data-ico="wa"></i></a>
+    <a class="soc-chip soc-ig js-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram"><i data-ico="ig"></i></a>
+  </div>
+</section>
+
+<div class="tapes" aria-label="Neuigkeiten">
+  <div class="tape tape-a"><div class="tape-run" id="tapeA"></div></div>
+  <div class="tape tape-b"><div class="tape-run" id="tapeB"></div></div>
+</div>
+
+<!-- ============ MANIFEST / KAPITEL ============ -->
+<section class="story scr" id="story">
+  <div class="story-bg wt" data-warp=".55" aria-hidden="true">NO RISK | NO STORY</div>
+  <div class="sh"><span class="sign">BLOCK 01</span><span class="sh-k mono">Deine Story</span></div>
+  <h2 class="sh-h"><span data-when="pre">Jede Story beginnt mit dem <em>ersten Schritt.</em></span><span data-when="post">Jede Story beginnt mit dem <em>ersten Training.</em></span></h2>
+  <p class="story-lede"><span data-when="pre">Bevor die Tür aufgeht, kannst du dir schon deinen Platz sichern. Drei Kapitel, dann stehst du auf der Matte.</span><span data-when="post">Drei Kapitel bis auf die Matte. Kein Risiko: Das erste Training ist kostenlos.</span></p>
+  <ol class="chapters">
+    <li><a href="#probetraining"><small class="mono">KAPITEL 01</small><b>Probetraining</b><span><span data-when="pre">Für die Eröffnungswoche reservieren, kostenlos.</span><span data-when="post">Kostenlos, in einer Minute gebucht.</span></span><i data-ico="arr"></i></a></li>
+    <li><a href="mitglied-werden.html"><small class="mono">KAPITEL 02</small><b>Mitglied werden</b><span><span data-when="pre">Online in 3 Minuten. Mit Gründer-Preis.</span><span data-when="post">Online in 3 Minuten, mit Unterschrift am Handy.</span></span><i data-ico="arr"></i></a></li>
+    <li><a href="#disziplinen"><small class="mono">KAPITEL 03</small><b>Deine Story</b><span>Training, Sparring, vielleicht dein erster Kampf.</span><i data-ico="arr"></i></a></li>
+  </ol>
+</section>
+
+<!-- ============ KÄFIG / DISZIPLINEN ============ -->
+<section class="octa" id="disziplinen">
+  <div class="octa-sticky">
+    <canvas class="octa-canvas" id="octaCanvas" aria-hidden="true"></canvas>
+    <div class="octa-vignette"></div>
+    <div class="octa-label" id="octaLabel" aria-hidden="true"><b id="olN">01</b><span id="olName">MMA</span></div>
+    <div class="octa-head"><div class="sh"><span class="sign">BLOCK 02</span><span class="sh-k mono">Der Käfig</span></div><h2 class="octa-h">8 Seiten. <em>8 Disziplinen.</em></h2></div>
+    <ol class="octa-nav mono" id="octaNav"></ol>
+    <div class="octa-card" id="octaCard" aria-live="polite">
+      <div class="oc-top mono"><span id="ocIdx">01/08</span><span id="ocSub">MIXED MARTIAL ARTS</span></div>
+      <h3 class="oc-name" id="ocName">MMA</h3>
+      <p class="oc-tag" id="ocTag"></p>
+      <p class="oc-text" id="ocText"></p>
+      <div class="oc-times" id="ocTimes"></div>
+      <div class="oc-btns"><a class="btn btn-cy oc-cta" id="ocCta" href="#probetraining">Probetraining <span id="ocCtaName">MMA</span></a><a class="btn btn-line oc-more" id="ocMore" href="training.html">Mehr</a></div>
+    </div>
+    <div class="octa-hint mono">SCROLLEN DREHT DEN KÄFIG ↓</div>
+  </div>
+</section>
+
+<!-- ============ LIVE-PLAN ============ -->
+<section class="plan scr" id="plan">
+  <div class="plan-head">
+    <div><div class="sh"><span class="sign">BLOCK 03</span><span class="sh-k mono">Kurszeiten</span></div><h2 class="plan-h">Live-Plan</h2></div>
+    <div class="plan-live"><div class="pl-clock"><span class="mono"><span data-when="pre">BIS ZUR ERÖFFNUNG</span><span data-when="post">JETZT</span></span><b id="plClock">--:--</b></div><div class="pl-now" id="plNow"></div></div>
+  </div>
+  <div class="plan-ctrl">
+    <div class="plan-weeks" role="tablist"><button class="pw on" data-week="0" role="tab"><span data-when="pre">Eröffnungswoche</span><span data-when="post">Ab heute</span></button><button class="pw" data-week="1" role="tab">Woche danach</button></div>
+    <div class="plan-filter" id="planFilter"></div>
+  </div>
+  <div class="plan-days" id="planDays" role="tablist" aria-label="Tag wählen"></div>
+  <div class="plan-grid" id="planGrid"></div>
+  <div class="plan-foot"><span class="mono">AUSFÄLLE TRÄGT DAS GYM LIVE EIN · KURS ANTIPPEN = PROBETRAINING</span><a class="btn btn-line" href="kurszeiten.html">Alle Kurszeiten</a></div>
+</section>
+
+<!-- ============ GRÜNDER ============ -->
+<section class="founders scr" id="team">
+  <div class="sh"><span class="sign">BLOCK 04</span><span class="sh-k mono">Die Gründer</span></div>
+  <h2 class="sh-h">Von Kämpfern <em>gebaut.</em></h2>
+  <div class="fd-cards" id="fdCards"></div>
+  <div class="fd-detail" id="fdDetail" aria-live="polite"></div>
+</section>
+
+<!-- ============ GRÜNDER-PLATZ / MITGLIED WERDEN ============ -->
+<section class="crew light scr" id="mitglied">
+  <div data-when="pre" class="crew-in">
+    <div class="sh"><span class="sign">BLOCK 05</span><span class="sh-k mono">Gründer-Plätze</span></div>
+    <div class="crew-count"><b class="wt" data-warp=".35" id="crewLeft">100</b><span>von <i id="crewTotal">100</i><br>Plätzen frei</span></div>
+    <h2 class="sh-h">Sei von <em>Tag eins</em> an dabei.</h2>
+    <ul class="crew-perks" id="crewPerks"></ul>
+    <a class="btn btn-ink btn-xl" href="mitglied-werden.html">Gründer-Platz sichern <i data-ico="arr"></i></a>
+    <p class="crew-small mono">Online-Vertrag · Start zur Eröffnung · Widerruf 14 Tage</p>
+  </div>
+  <div data-when="post" class="crew-in">
+    <div class="sh"><span class="sign">BLOCK 05</span><span class="sh-k mono">Mitglied werden</span></div>
+    <h2 class="sh-h">In drei Minuten <em>Mitglied.</em></h2>
+    <ol class="crew-steps"><li><b>01</b><span>Tarif und Laufzeit wählen</span></li><li><b>02</b><span>Daten und Lastschrift eintragen</span></li><li><b>03</b><span>Am Handy unterschreiben, fertig</span></li></ol>
+    <a class="btn btn-ink btn-xl" href="mitglied-werden.html">Jetzt Mitglied werden <i data-ico="arr"></i></a>
+    <p class="crew-small mono">Erst testen? <a href="#probetraining">Probetraining ist kostenlos.</a></p>
+  </div>
+</section>
+
+<!-- ============ PREISE ============ -->
+<section class="prices scr" id="preise">
+  <div class="prices-head">
+    <div><div class="sh"><span class="sign">BLOCK 06</span><span class="sh-k mono">Preise</span></div><h2 class="sh-h">Wähl deine <em>Ecke.</em></h2></div>
+    <div class="dur"><div class="dur-sw"><i class="dur-ind"></i></div></div>
+  </div>
+  <div class="sw-wrap"><div class="tickets sw-track"></div></div>
+  <ul class="extras"></ul>
+</section>
+
+<!-- ============ PROBETRAINING ============ -->
+<section class="book scr no-mbar" id="probetraining">
+  <div class="book-head">
+    <div class="sh"><span class="sign">BLOCK 07</span><span class="sh-k mono">Probetraining · kostenlos</span></div>
+    <h2 class="book-h"><span data-when="pre">Reservier dein <em>erstes Kapitel.</em></span><span data-when="post">Schreib dein <em>erstes Kapitel.</em></span></h2>
+    <p class="book-sub"><span data-when="pre">Termine ab der Eröffnungswoche. Kostenlos, ohne Vertrag.</span><span data-when="post">Drei Schritte, eine Minute. Kein Vertrag, keine Verpflichtung.</span></p>
+    <div class="book-alt"><a class="soc-chip soc-wa js-wa" href="#" target="_blank" rel="noopener"><i data-ico="wa"></i><span>WhatsApp</span></a><a class="soc-chip soc-tel js-tel" href="#"><i data-ico="tel"></i><span>Anrufen</span></a></div>
+  </div>
+  <form class="contract" id="contract" novalidate data-step="1">
+    <div class="ct-top mono"><span>STORY № <b id="ctNo">CD-0000</b></span><span class="ct-rounds" id="ctRounds"><i class="on">1</i><i>2</i><i>3</i></span></div>
+    <h3 class="ct-h" id="ctH">Kapitel 1 · Disziplin</h3>
+    <p class="ct-sum" id="ctSum"></p>
+    <div class="ct-step" data-s="1"><div class="ct-chips" id="discChips" role="listbox" aria-label="Disziplin"></div></div>
+    <div class="ct-step" data-s="2"><div class="ct-slots" id="slotChips" role="listbox" aria-label="Termin"></div><button type="button" class="ct-back mono" data-to="1">← andere Disziplin</button></div>
+    <div class="ct-step" data-s="3">
+      <div class="ct-fields">
+        <label class="ct-f w2"><span class="mono">NAME</span><input name="name" id="fName" autocomplete="name" placeholder="Vor- und Nachname" required maxlength="80"></label>
+        <label class="ct-f"><span class="mono">TELEFON</span><input name="phone" id="fPhone" type="tel" autocomplete="tel" placeholder="für die Bestätigung" maxlength="40"></label>
+        <label class="ct-f"><span class="mono">E-MAIL</span><input name="email" id="fMail" type="email" autocomplete="email" placeholder="oder E-Mail" maxlength="120"></label>
+        <div class="ct-f"><span class="mono">ERFAHRUNG</span><span class="ct-seg" id="lvlSeg"><button type="button" data-v="keine" class="on">keine</button><button type="button" data-v="etwas">etwas</button><button type="button" data-v="viel">viel</button></span></div>
+        <label class="ct-f" id="kidAge" hidden><span class="mono">ALTER DES KINDES</span><input name="age" inputmode="numeric" maxlength="2" placeholder="z. B. 8"></label>
+        <label class="ct-f w2"><span class="mono">ANMERKUNG (OPTIONAL)</span><input name="msg" maxlength="600" placeholder="Verletzungen, Fragen …"></label>
+      </div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="ct-sign"><div class="ct-sigline"><span class="ct-sig" id="ctSig"></span></div><div class="ct-sigmeta mono"><span>DEIN NAME</span><span id="ctDate"></span></div></div>
+      <label class="ct-consent"><input type="checkbox" name="consent" id="fConsent" required> <span>Ich bin einverstanden, dass Combat District meine Angaben zur Vereinbarung des Probetrainings verarbeitet und mich kontaktiert. <a href="datenschutz.html" target="_blank">Datenschutz</a></span></label>
+      <div class="ct-err mono" id="ctErr" role="alert"></div>
+      <div class="ct-go-row"><button type="button" class="ct-back mono" data-to="2">←</button><button class="btn btn-cy ct-go" type="submit" id="ctGo"><span data-when="pre">Probetraining reservieren</span><span data-when="post">Probetraining buchen</span> <i data-ico="arr"></i></button></div>
+    </div>
+    <div class="ct-stamp" id="ctStamp" aria-hidden="true"><span>CHAPTER ONE</span><small>COMBAT DISTRICT</small></div>
+    <div class="ct-done" id="ctDone" hidden><b>Deal. Wir melden uns.</b><p id="ctDoneTxt"></p><div class="ct-done-btns"><a class="btn btn-cy" id="icsBtn" href="#" download="probetraining-combat-district.ics">In Kalender</a><a class="btn btn-line js-wa" id="waConfirm" href="#" target="_blank" rel="noopener">Per WhatsApp</a></div></div>
+  </form>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section class="contact scr" id="kontakt">
+  <div class="ctc-a">
+    <div class="sh"><span class="sign">BLOCK 08</span><span class="sh-k mono">Anfahrt</span></div>
+    <h2 class="ctc-h"><span class="js-street">Adresse folgt</span><small class="js-city"></small></h2>
+    <div class="ctc-status mono" id="ctcStatus"></div>
+    <table class="hours" id="hours"></table>
+    <div class="ctc-btns">
+      <a class="soc-chip soc-wa js-wa" href="#" target="_blank" rel="noopener"><i data-ico="wa"></i><span>WhatsApp</span></a>
+      <a class="soc-chip soc-ig js-ig" href="#" target="_blank" rel="noopener"><i data-ico="ig"></i><span>Instagram</span></a>
+      <a class="soc-chip soc-tel js-tel" href="#"><i data-ico="tel"></i><span>Anrufen</span></a>
+      <a class="btn btn-cy" id="routeBtn" href="#" target="_blank" rel="noopener">Route</a>
+    </div>
+  </div>
+  <div class="ctc-map" aria-hidden="true">
+    <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+      <g class="mp-blocks"></g>
+      <g class="mp-roads"><path d="M-10 250 C 120 232, 190 214, 260 196 S 360 160, 410 150"/><path d="M168 -10 C 182 120, 190 160, 200 200 S 220 330, 234 410"/><path d="M40 -10 L 120 410"/><path d="M-10 90 L 410 120"/><path d="M-10 330 L 410 300"/><path d="M310 -10 L 290 410"/></g>
+      <g class="mp-route"><path d="M40 400 L 60 330 L 140 318 C 170 300, 190 260, 200 200"/></g>
+      <g class="mp-pin"><circle cx="200" cy="200" r="9"/><circle class="mp-ping" cx="200" cy="200" r="9"/><circle class="mp-ping p2" cx="200" cy="200" r="9"/></g>
+    </svg>
+    <img class="mp-logo" src="assets/img/logo-sm.png" alt="">
+    <span class="mp-lab mono">COMBAT DISTRICT</span>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq-sec scr" id="faq">
+  <div class="faq"><div class="sh"><span class="sign">BLOCK 09</span><span class="sh-k mono">FAQ</span></div><h2 class="faq-h">Fragen vor der <em>ersten Runde.</em></h2><div id="faqList"></div></div>
+</section>
+
+</main>
+
+<noscript><style>.boot{display:none}.js-wait [data-when]{visibility:visible}</style><p style="padding:2rem;color:#fff">Für Plan, Buchung und Mitgliedschaft bitte JavaScript aktivieren.</p></noscript>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de" class="js-wait">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kurszeiten & Live-Plan · Combat District</title>
+<meta name="description" content="Der Trainingsplan von Combat District: alle Kurse, Ausfälle live, Probetraining direkt aus dem Plan buchen.">
+<meta property="og:title" content="Kurszeiten & Live-Plan · Combat District">
+<meta property="og:description" content="Der Trainingsplan von Combat District: alle Kurse, Ausfälle live, Probetraining direkt aus dem Plan buchen.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="theme-color" content="#050607">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="sub" data-page="kurszeiten">
+<main>
+<section class="plan scr" id="plan">
+  <div class="plan-head">
+    <div><div class="sh"><span class="sign">PLAN</span><span class="sh-k mono">Kurszeiten</span></div><h1 class="plan-h">Live-Plan</h1></div>
+    <div class="plan-live"><div class="pl-clock"><span class="mono"><span data-when="pre">BIS ZUR ERÖFFNUNG</span><span data-when="post">JETZT</span></span><b id="plClock">--:--</b></div><div class="pl-now" id="plNow"></div></div>
+  </div>
+  <div class="plan-ctrl">
+    <div class="plan-weeks" role="tablist"><button class="pw on" data-week="0" role="tab"><span data-when="pre">Eröffnungswoche</span><span data-when="post">Ab heute</span></button><button class="pw" data-week="1" role="tab">Woche danach</button></div>
+    <div class="plan-filter" id="planFilter"></div>
+  </div>
+  <div class="plan-days" id="planDays" role="tablist" aria-label="Tag wählen"></div>
+  <div class="plan-grid" id="planGrid"></div>
+  <div class="plan-foot"><span class="mono">AUSFÄLLE TRÄGT DAS GYM LIVE EIN · KURS ANTIPPEN = PROBETRAINING</span><a class="btn btn-line" href="./#probetraining">Probetraining buchen</a></div>
+</section><section class="cta-band light scr" id="ctaBand"></section>
+</main>
+<noscript><style>.js-wait [data-when]{visibility:visible}</style><p style="padding:2rem;color:#fff">Bitte JavaScript aktivieren.</p></noscript>
+<script type="module" src="assets/js/pages.js"></script>
+</body>
+</html>
