@@ -248,7 +248,7 @@ function done(j, demo) {
 function printDoc(j, pr) {
   const P = st.p, A = st.a, C = D.contract || {}, t = now();
   let el = $('#printDoc'); if (!el) { el = document.createElement('div'); el.id = 'printDoc'; el.className = 'print-doc'; document.body.appendChild(el); }
-  el.innerHTML = `<img src="assets/img/logo.png" alt="" style="width:180px;filter:invert(1) hue-rotate(180deg)"><h1>Mitgliedsvertrag ${esc(j.no)}</h1>
+  el.innerHTML = `<img src="assets/img/logo.webp" alt="" style="width:180px;filter:invert(1) hue-rotate(180deg)"><h1>Mitgliedsvertrag ${esc(j.no)}</h1>
     <p>Abgeschlossen online am ${pad(t.getDate())}.${pad(t.getMonth() + 1)}.${t.getFullYear()} um ${pad(t.getHours())}:${pad(t.getMinutes())} Uhr</p>
     <table><tr><th>Mitglied</th><td>${esc(P.first)} ${esc(P.last)}, geb. ${dDE(P.birth)}</td></tr><tr><th>Anschrift</th><td>${esc(A.street)}, ${esc(A.zip)} ${esc(A.city)}</td></tr>
     <tr><th>Kontakt</th><td>${esc(P.email)} ${esc(P.phone || '')}</td></tr>${minor() ? `<tr><th>Vertreten durch</th><td>${esc(st.g.name)}</td></tr>` : ''}

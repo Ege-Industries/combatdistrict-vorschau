@@ -54,9 +54,9 @@ let DATA = null, PRE = false;
   progress(8);
   const fonts = Promise.all(['400 80px "League Gothic"', '600 16px Archivo', '500 12px "Martian Mono"'].map(f => document.fonts.load(f))).catch(() => {});
   const data = await loadData();
-  progress(35);
-  await Promise.race([fonts, sleep(2500)]);
-  progress(55);
+  progress(45);
+  await Promise.race([fonts, sleep(1200)]);   // Schriften sind vorgeladen; länger als 1,2 s wartet niemand
+  progress(70);
   if (!data) { $('#boot').classList.add('out'); document.body.classList.remove('is-loading'); document.documentElement.classList.remove('js-wait'); return; }
   DATA = data; window.__CD = data;
   PRE = applyLaunch(data).pre;
@@ -75,28 +75,31 @@ let DATA = null, PRE = false;
   initLive(data);
   observeReveal(); countUp();
   initAnim();
-  progress(72);
-
-  const logo = new Image(); logo.src = 'assets/img/logo.png';
-  await Promise.race([logo.decode().catch(() => {}), sleep(1500)]);
-  try {
-    const { initBag } = await import('./bag.js');
-    progress(88);
-    const hint = $('#bagHint');
-    initBag({ canvas: $('#bagCanvas'), hero: $('#top'), anchor: $('#heroStage'), logo, est: String((data.launch || {}).date || '').slice(0, 4),
-      fit: mob() ? { cx: .52, cy: .52, h: .78 } : { cx: .55, cy: .6, h: .5 },
-      onHit: hitFx, onHover: h => $('#cursor').classList.toggle('hit', h),
-      onPos: ({ x, y, r }) => { hint.style.transform = `translate3d(${x}px, ${y}px, 0)`; hint.style.setProperty('--br', r + 'px'); } });
-    setTimeout(() => hint.classList.add('on'), 1600);
-  } catch (e) { console.warn('3D aus', e); }
   progress(100);
-  const wait = 900 - (performance.now() - tStart);
+  // Seite sofort freigeben, der 3D-Boxsack lädt danach im Hintergrund und blendet weich ein
+  const wait = 350 - (performance.now() - tStart);
   if (wait > 0) await sleep(wait);
   $('#boot').classList.add('out');
   document.body.classList.remove('is-loading');
   document.body.classList.add('ready');
   $('#top').classList.add('ready');
-  setTimeout(() => $('#boot').remove(), 1200);
+  setTimeout(() => $('#boot').remove(), 800);
+
+  const logo = new Image(); logo.decoding = 'async'; logo.src = 'assets/img/logo.webp';
+  try {
+    const [{ initBag }] = await Promise.all([import('./bag.js'), logo.decode().catch(() => {})]);
+    const hint = $('#bagHint'); let hx = -1, hy = -1, hr = -1;
+    initBag({ canvas: $('#bagCanvas'), hero: $('#top'), anchor: $('#heroStage'), logo, est: String((data.launch || {}).date || '').slice(0, 4),
+      fit: mob() ? { cx: .52, cy: .52, h: .78 } : { cx: .55, cy: .6, h: .5 },
+      onHit: hitFx, onHover: h => $('#cursor').classList.toggle('hit', h),
+      onPos: ({ x, y, r }) => {
+        if (hint.classList.contains('gone')) return;
+        x = Math.round(x); y = Math.round(y); r = Math.round(r);
+        if (x !== hx || y !== hy) { hx = x; hy = y; hint.style.transform = `translate3d(${x}px, ${y}px, 0)`; }
+        if (r !== hr) { hr = r; hint.style.setProperty('--br', r + 'px'); }
+      } });
+    setTimeout(() => hint.classList.add('on'), 1200);
+  } catch (e) { console.warn('3D aus', e); }
 
   lazy($('#disziplinen'), async () => {
     const { initOctagon } = await import('./octagon.js');
@@ -135,7 +138,7 @@ function initHero(d) {
     if (PRE && li.open) { location.reload(); return; }       // Eröffnung erreicht → Seite schaltet um
     if (!li.pre) return;
     const ms = li.ms, v = { d: Math.floor(ms / 864e5), h: Math.floor(ms / 36e5) % 24, m: Math.floor(ms / 6e4) % 60, s: Math.floor(ms / 1e3) % 60 };
-    for (const k in v) { const t = p2(v[k]); if (units[k].textContent !== t) { units[k].textContent = t; units[k].classList.remove('tk'); void units[k].offsetWidth; units[k].classList.add('tk'); } }
+    for (const k in v) { const t = p2(v[k]); if (units[k].textContent !== t) { units[k].textContent = t; units[k].animate([{ transform: 'translateY(-30%)', opacity: .2, color: '#5de3e6' }, { transform: 'none', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.16,1,.3,1)' }); } }
   }
   tick(); setInterval(tick, 1000);
 }
@@ -196,9 +199,12 @@ function initTapes(d) {
   };
   fill(a, A); fill(b, bItems());
   setInterval(() => fill(b, bItems()), 60000);
-  let xa = 0, xb = 0, last = performance.now(), lastY = scrollY, boost = 0;
-  (function loop(n) {
-    requestAnimationFrame(loop);
+  let xa = 0, xb = 0, last = performance.now(), lastY = scrollY, boost = 0, vis = true, raf = 0;
+  // Laufbänder nur bewegen, solange sie zu sehen sind
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); } }).observe($('.tapes'));
+  function loop(n) {
+    if (!vis) return;
+    raf = requestAnimationFrame(loop);
     const dt = Math.min(.05, ((n || performance.now()) - last) / 1000); last = n || performance.now();
     const v = scrollY - lastY; lastY = scrollY; boost = boost * .9 + Math.abs(v) * .6;
     const sp = 70 + Math.min(900, boost * 20);
@@ -206,7 +212,8 @@ function initTapes(d) {
     const wa = a.scrollWidth / 2, wb = b.scrollWidth / 2;
     if (-xa > wa) xa += wa; if (xb > 0) xb -= wb;
     a.style.transform = `translate3d(${xa}px,0,0)`; b.style.transform = `translate3d(${xb}px,0,0)`;
-  })();
+  }
+  raf = requestAnimationFrame(loop);
 }
 
 // ---------- Käfig-Karte ----------
@@ -282,6 +289,7 @@ function initContact(d) {
   $('#routeBtn').href = s.mapsUrl || `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${s.street} ${s.zip} ${s.city}`)}`;
   // Häuserblöcke der Karte
   const g = $('.mp-blocks'); let h = '';
+  if (g.childElementCount) return;
   for (let x = 0; x < 400; x += 44) for (let y = 0; y < 400; y += 44) { if (Math.random() < .28) continue; const w = 30 + Math.random() * 8, hh = 26 + Math.random() * 10; h += `<rect x="${x + 4}" y="${y + 4}" width="${w}" height="${hh}" rx="2"/>`; }
   g.innerHTML = h;
 }

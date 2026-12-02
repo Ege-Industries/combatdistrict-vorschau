@@ -4,14 +4,14 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const H = 2.0, R = 0.43;
 
-function leatherTexture(logo, est) {
+function leatherTexture(logo, est, k = 1) {
   const W = 2048, Hh = 1536, c = document.createElement('canvas');
-  c.width = W; c.height = Hh;
-  const g = c.getContext('2d');
+  c.width = W * k; c.height = Hh * k;
+  const g = c.getContext('2d'); g.scale(k, k);
   g.fillStyle = '#0b0d0e'; g.fillRect(0, 0, W, Hh);
   // fleckiges Leder
-  for (let i = 0; i < 1400; i++) {
-    const x = Math.random() * W, y = Math.random() * Hh, r = 14 + Math.random() * 110, a = Math.random() * .045;
+  for (let i = 0; i < 900; i++) {
+    const x = Math.random() * W, y = Math.random() * Hh, r = 18 + Math.random() * 120, a = Math.random() * .05;
     const gr = g.createRadialGradient(x, y, 0, x, y, r);
     gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
@@ -88,12 +88,11 @@ function bumpTexture() {
 export function initBag({ canvas, hero, anchor, logo, est, fit = {}, onHit, onHover, onPos }) {
   const mob = matchMedia('(max-width: 900px)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mob ? 1.75 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mob ? 1.5 : 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = false;   // Schatten fielen auf den schwarzen Grund und waren unsichtbar
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -115,7 +114,7 @@ export function initBag({ canvas, hero, anchor, logo, est, fit = {}, onHit, onHo
 
   // Schatten auf das "Plakat" dahinter
   const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: .35 }));
-  shadowPlane.position.z = -1.5; shadowPlane.receiveShadow = true; scene.add(shadowPlane);
+  shadowPlane.position.z = -1.5;
 
   // Sack
   const pts = [];
@@ -126,11 +125,11 @@ export function initBag({ canvas, hero, anchor, logo, est, fit = {}, onHit, onHo
   for (let i = 0; i <= 8; i++) { const a = (i / 8) * Math.PI / 2; pts.push(new THREE.Vector2(R - cr + Math.cos(a) * cr, H / 2 - cr + Math.sin(a) * cr)); }
   pts.push(new THREE.Vector2(0.001, H / 2));
   const bagGeo = new THREE.LatheGeometry(pts, 110, Math.PI, Math.PI * 2);
-  const map = leatherTexture(logo, est);
+  const map = leatherTexture(logo, est, mob ? .75 : 1); map.anisotropy = mob ? 4 : 8;
   const uniforms = { uHit: { value: new THREE.Vector3(0, 0, R) }, uAmp: { value: 0 }, uWob: { value: 0 }, uTime: { value: 0 } };
   const bagMat = new THREE.MeshPhysicalMaterial({
     map, bumpMap: bumpTexture(), bumpScale: .9, roughness: .5, metalness: 0,
-    clearcoat: .55, clearcoatRoughness: .4, sheen: .5, sheenRoughness: .55, sheenColor: new THREE.Color('#3d5a5c')
+    clearcoat: .55, clearcoatRoughness: .4, sheen: mob ? 0 : .5, sheenRoughness: .55, sheenColor: new THREE.Color('#3d5a5c')
   });
   bagMat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, uniforms);
@@ -255,12 +254,12 @@ export function initBag({ canvas, hero, anchor, logo, est, fit = {}, onHit, onHo
     dir.x += THREE.MathUtils.clamp(pv.vx * .18, -.45, .45);
     const piv = new THREE.Vector3(); pivot.getWorldPosition(piv);
     const r = hit.point.clone().sub(piv).divideScalar(rig.scale.x * L);
-    const dw = new THREE.Vector3().crossVectors(r, dir).multiplyScalar(.27 * s);
+    const dw = new THREE.Vector3().crossVectors(r, dir).multiplyScalar(.36 * s);   // Rückstoß (vorher .27)
     st.vx += dw.x; st.vz += dw.z;
     const local = bag.worldToLocal(hit.point.clone());
-    st.vt += THREE.MathUtils.clamp((local.x / R) * 1.4 * s + dw.y * 2, -3, 3);
+    st.vt += THREE.MathUtils.clamp((local.x / R) * 1.6 * s + dw.y * 2, -3.4, 3.4);
     uniforms.uHit.value.copy(local);
-    uniforms.uAmp.value = Math.min(1.25, .5 + s * .5);
+    uniforms.uAmp.value = Math.min(1.35, .55 + s * .55);
     uniforms.uWob.value = s;
     lastHit = t;
     const hr = hero.getBoundingClientRect();
@@ -285,7 +284,7 @@ export function initBag({ canvas, hero, anchor, logo, est, fit = {}, onHit, onHo
   hero.addEventListener('pointerdown', onDown);
   hero.addEventListener('pointerleave', () => onHover && onHover(false));
 
-  let running = true, raf = 0, last = performance.now();
+  let running = true, raf = 0, last = performance.now(), skip = false, first = true;
   const pp = new THREE.Vector3();
   const io = new IntersectionObserver(es => { running = es[0].isIntersecting; if (running) loop(); }, { threshold: 0 });
   io.observe(hero);
@@ -294,9 +293,13 @@ export function initBag({ canvas, hero, anchor, logo, est, fit = {}, onHit, onHo
     if (!running || document.hidden) return;
     raf = requestAnimationFrame(loop);
     const nowT = performance.now();
-    const dt = Math.min(1 / 30, Math.max(0, (nowT - last) / 1000)); last = nowT; t += dt;
+    // Im Leerlauf (nur leichtes Pendeln) reichen 30 Bilder pro Sekunde; nach einem Schlag wieder 60
+    const calm = t - lastHit > 2.5 && Math.abs(st.vx) + Math.abs(st.vz) + Math.abs(st.vt) < .08;
+    if (calm && (skip = !skip)) return;
+    const dt = Math.min(1 / 20, Math.max(0, (nowT - last) / 1000)); last = nowT; t += dt;
     step(dt);
     renderer.render(scene, camera);
+    if (first) { first = false; canvas.classList.add('on'); }
     if (onPos) {
       bag.getWorldPosition(pp); pp.project(camera);
       onPos({ x: (pp.x + 1) / 2 * canvas.clientWidth, y: (1 - pp.y) / 2 * canvas.clientHeight, r: R * rig.scale.x / unit });

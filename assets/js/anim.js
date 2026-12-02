@@ -15,9 +15,7 @@ const SINGLES = [
   ['.pg-lede', 'up'], ['.dz-photo', 'pop'], ['.dz-card', 'up'], ['.dz-tag', 'left'], ['.dz-text', 'up'], ['.dz-n', 'pop'], ['.mission-q', 'up'],
   ['.cb-h', 'up'], ['.prices-head .dur', 'right']
 ];
-const PAR = [
-  ['.fd:nth-child(odd)', 14], ['.fd:nth-child(even)', -14], ['.mcard.featured', -14], ['.ctc-map', 26], ['.dz-photo', -30], ['.crew-count', -26]
-];
+const PAR = [['.ctc-map', 26]];
 const PARX = [['.story-bg', -70], ['.ftr-word', 90], ['.cb-h', 50], ['.pg-h', -36]];
 
 function splitWords(el) {
@@ -88,22 +86,29 @@ export function initAnim(root = document) {
   const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); sio.unobserve(e.target); } }), { threshold: .35 });
   root.querySelectorAll('.scr').forEach(s => sio.observe(s));
 
-  // Parallax + Tempo-Verzerrung + Fortschritt
-  const par = [];
-  PAR.forEach(([sel, f]) => root.querySelectorAll(sel).forEach(el => { el.classList.add('a'); par.push([el, f, 'y']); }));
-  PARX.forEach(([sel, f]) => root.querySelectorAll(sel).forEach(el => { if (f) { el.classList.add('a'); par.push([el, f, 'x']); } }));
+  // Fortschrittsbalken im Kopf; Parallax + Tempo-Neigung nur mit Maus (am Handy ruckelt alles, was am Scrollen hängt)
+  const hdr = document.getElementById('hdr');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const par = [], heads = fine ? [...root.querySelectorAll('.a-words')] : [];
+  if (fine) {
+    PAR.forEach(([sel, f]) => root.querySelectorAll(sel).forEach(el => par.push([el, f, '--py'])));
+    PARX.forEach(([sel, f]) => root.querySelectorAll(sel).forEach(el => { if (f) par.push([el, f, '--px']); }));
+  }
   if (started) return; started = true;
-  let lastY = scrollY, vel = 0, ticking = false;
+  let lastY = scrollY, vel = 0, ticking = false, lastProg = '', lastSkew = '';
   function frame() {
     ticking = false;
     const y = scrollY, vh = innerHeight; vel = vel * .82 + (y - lastY) * .18; lastY = y;
-    html.style.setProperty('--skew', Math.max(-3, Math.min(3, -vel * .07)).toFixed(2) + 'deg');
-    html.style.setProperty('--prog', (y / Math.max(1, document.documentElement.scrollHeight - vh)).toFixed(4));
-    for (const [el, f, ax] of par) {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) continue;
-      const p = (r.top + r.height / 2 - vh / 2) / vh;
-      el.style.setProperty(ax === 'y' ? '--py' : '--px', (p * f).toFixed(1) + 'px');
+    const prog = (y / Math.max(1, document.documentElement.scrollHeight - vh)).toFixed(3);
+    if (hdr && prog !== lastProg) { lastProg = prog; hdr.style.setProperty('--prog', prog); }
+    if (fine) {
+      const skew = Math.max(-3, Math.min(3, -vel * .07)).toFixed(1) + 'deg';
+      if (skew !== lastSkew) { lastSkew = skew; heads.forEach(h => h.style.setProperty('--skew', skew)); }
+      const rects = par.map(([el]) => el.getBoundingClientRect());          // erst alles lesen …
+      par.forEach(([el, f, prop], i) => {                                     // … dann schreiben
+        const r = rects[i]; if (r.bottom < -200 || r.top > vh + 200) return;
+        el.style.setProperty(prop, (((r.top + r.height / 2 - vh / 2) / vh) * f).toFixed(1) + 'px');
+      });
     }
     if (Math.abs(vel) > .05) { ticking = true; requestAnimationFrame(frame); }
   }

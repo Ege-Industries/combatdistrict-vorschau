@@ -44,6 +44,7 @@ export function swiper(track) {
   };
   track.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
   addEventListener('resize', upd); setTimeout(upd, 60);
+  new IntersectionObserver(es => { if (es[0].isIntersecting) upd(); }).observe(track);
 }
 
 // ---------- Galerie mit Vollbild ----------

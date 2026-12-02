@@ -21,7 +21,7 @@ export function mountChrome(page) {
   const nav = NAV.map(n => `<div class="nv ${n.sub ? 'has-sub' : ''}"><a href="${n.h}" class="${n.k === page ? 'on' : ''}">${n.l}${n.sub ? '<i class="nv-c"></i>' : ''}</a>${n.sub ? `<div class="nv-sub">${n.sub.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</div>` : ''}</div>`).join('');
   const top = `
 <header class="hdr" id="hdr">
-  <a class="hdr-logo" href="./" aria-label="Combat District Startseite"><img src="assets/img/logo-sm.png" alt="Combat District" width="150" height="96"></a>
+  <a class="hdr-logo" href="./" aria-label="Combat District Startseite"><img src="assets/img/logo-sm.webp" alt="Combat District" width="206" height="132" fetchpriority="high"></a>
   <nav class="hdr-nav" aria-label="Hauptnavigation">${nav}</nav>
   <span class="hdr-status mono" id="hdrStatus"><i></i><span>…</span></span>
   <a class="hdr-soc wa js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp schreiben">${WA}</a>
@@ -114,14 +114,14 @@ export function initChrome(d, { home = false } = {}) {
   menu.addEventListener('click', e => { if (e.target.closest('a')) { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false); } });
 
   const hdr = $('#hdr'), mbar = $('#mbar'), first = document.querySelector('main > section');
-  const lights = $$('.light');
+  const lights = $$('.light'), noBar = $$('.no-mbar');
   let ticking = false;
   function onScroll() {
     ticking = false;
     hdr.classList.toggle('scrolled', scrollY > 30);
     hdr.classList.toggle('on-light', lights.some(x => { const r = x.getBoundingClientRect(); return r.top <= 34 && r.bottom > 34; }));
     const fr = first ? first.getBoundingClientRect() : { bottom: 0 };
-    const hide = $$('.no-mbar').some(x => { const r = x.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; });
+    const hide = noBar.some(x => { const r = x.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; });
     mbar.classList.toggle('on', fr.bottom < innerHeight * .5 && !hide);
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });

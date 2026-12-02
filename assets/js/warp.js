@@ -37,14 +37,18 @@ export function initWarp(root = document) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.classList.add('wt-in')); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('wt-in'); io.unobserve(e.target); } }), { threshold: .2 });
   els.forEach(e => io.observe(e));
-  // Scroll-Tempo lässt die Buchstaben atmen
-  let last = scrollY, v = 0, raf = 0;
-  const html = document.documentElement;
+  // Scroll-Tempo lässt die Buchstaben atmen (nur mit Maus; Variable sitzt auf den Schriften, nicht auf <html>)
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let last = scrollY, v = 0, raf = 0, lastS = '';
+  const vis = new Set();
+  const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)));
+  els.forEach(e => vio.observe(e));
   function tick() {
     raf = 0;
     const y = scrollY; v = v * .8 + (y - last) * .2; last = y;
-    html.style.setProperty('--wv', Math.max(-1, Math.min(1, v / 40)).toFixed(3));
-    if (Math.abs(v) > .05) raf = requestAnimationFrame(tick); else html.style.setProperty('--wv', '0');
+    const w = Math.abs(v) > .05 ? Math.max(-1, Math.min(1, v / 40)).toFixed(2) : '0';
+    if (w !== lastS) { lastS = w; vis.forEach(e => e.style.setProperty('--wv', w)); }
+    if (w !== '0') raf = requestAnimationFrame(tick);
   }
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
 }

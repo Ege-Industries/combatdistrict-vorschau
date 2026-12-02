@@ -4,7 +4,8 @@ export const DAYS_LONG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerst
 
 export async function loadData() {
   try {
-    const r = await fetch('data/site.json?v=' + Date.now(), { cache: 'no-store' });
+    if (window.__siteData) { const d = await window.__siteData; if (d) return d; }
+    const r = await fetch('data/site.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);
     return await r.json();
   } catch (e) {

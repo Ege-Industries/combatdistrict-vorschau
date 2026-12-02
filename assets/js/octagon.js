@@ -79,7 +79,7 @@ function bannerTexture(d, i, on) {
 export function initOctagon({ canvas, section, discs, label, onActive, logo }) {
   const mob = matchMedia('(max-width: 900px)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mob, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mob ? 1.5 : 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mob ? 1.25 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -244,8 +244,12 @@ export function initOctagon({ canvas, section, discs, label, onActive, logo }) {
   // Handy: Käfigboden sitzt knapp über der Info-Karte, egal wie hoch der Bildschirm ist
   const card = section.querySelector('.octa-card');
   let offY = null;
+  let cardTop = null;
+  const measureCard = () => { cardTop = card ? card.offsetTop : Hh * .6; };
+  if (card) new ResizeObserver(measureCard).observe(card);
   function dock() {
-    const top = card ? card.offsetTop : Hh * .6;
+    if (cardTop == null) measureCard();
+    const top = cardTop;
     const want = Hh / 2 - (top - 14 - W * .28);
     if (offY !== null && Math.abs(want - offY) < .5) return;
     offY = offY === null ? want : offY + (want - offY) * .12;
@@ -275,15 +279,18 @@ export function initOctagon({ canvas, section, discs, label, onActive, logo }) {
     onActive && onActive(i);
   }
 
-  let running = false, raf = 0, last = performance.now();
+  let running = false, raf = 0, last = performance.now(), skip = false, lastTarget = -1, still = 0;
   const io = new IntersectionObserver(es => { running = es[0].isIntersecting; if (running) { last = performance.now(); loop(); } }, { rootMargin: '100px' });
   io.observe(section);
   function loop() {
     cancelAnimationFrame(raf);
     if (!running || document.hidden) return;
     raf = requestAnimationFrame(loop);
-    const n = performance.now(), dt = Math.min(1 / 30, Math.max(0, (n - last) / 1000)); last = n; t += dt;
     target = progress();
+    // Steht der Käfig (kein Scrollen, Kamera angekommen), reichen 30 Bilder pro Sekunde
+    still = Math.abs(target - lastTarget) < 1e-4 && Math.abs(target - cur) < .002 ? still + 1 : 0; lastTarget = target;
+    if (still > 20 && (skip = !skip)) return;
+    const n = performance.now(), dt = Math.min(1 / 20, Math.max(0, (n - last) / 1000)); last = n; t += dt;
     cur += (target - cur) * (1 - Math.exp(-dt * 7));
     const idx = Math.round(cur);
     setActive(Math.max(0, Math.min(N - 1, idx)));
