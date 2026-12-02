@@ -4,10 +4,10 @@ export const DAYS_LONG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerst
 
 export async function loadData() {
   try {
-    if (window.__siteData) { const d = await window.__siteData; if (d) return d; }
+    if (window.__siteData) { const d = await window.__siteData; if (d) return offer(d); }
     const r = await fetch('data/site.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);
-    return await r.json();
+    return offer(await r.json());
   } catch (e) {
     console.warn('site.json nicht geladen', e);
     return null;
@@ -34,6 +34,39 @@ export const addDays = (d, n) => { const x = new Date(d.getFullYear(), d.getMont
 export const startOfWeek = d => addDays(d, -((d.getDay() + 6) % 7));
 export const minsOf = d => d.getHours() * 60 + d.getMinutes();
 
+// Angebot: Disziplinen mit „Bieten wir an“ = aus (Admin) verschwinden überall, ihre Kurse mit.
+// Steht ihr Name in Titel/Beschreibung der Seite (Liste „MMA, Boxen, …“), fliegt er dort auch raus.
+export function offer(d) {
+  if (!d || d._offer) return d;
+  d._offer = true;
+  const all = d.disciplines || [], on = all.filter(x => x.active !== false), off = all.filter(x => x.active === false);
+  d.disciplines = on;
+  if (off.length) {
+    d.schedule = (d.schedule || []).filter(c => on.some(x => matches(x, c)));
+    const isOff = part => off.some(x => [x.name, x.id].some(n => n && part.trim().toLowerCase() === n.toLowerCase()));
+    const dots = s => typeof s === 'string' && s.includes(' · ') ? s.split(' · ').filter(p => !isOff(p)).join(' · ') : s;
+    if (Array.isArray(d.ticker)) d.ticker = d.ticker.map(dots);
+    if (d.launch && Array.isArray(d.launch.ticker)) d.launch.ticker = d.launch.ticker.map(dots);
+    try { stripNames(off); } catch {}
+  }
+  return d;
+}
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function dropFromList(s, term) {
+  const t = reEsc(term);
+  let r = s.replace(new RegExp(`(?:,\\s*|\\s+(?:und|&)\\s+)${t}(?![\\p{L}])`, 'iu'), '');
+  if (r === s) r = s.replace(new RegExp(`(^|[^\\p{L}])${t},\\s*`, 'iu'), '$1');
+  return r;
+}
+function stripNames(off) {
+  const drop = s => off.reduce((acc, x) => {
+    let r = dropFromList(acc, x.name);
+    if (r === acc && /^[a-z]{4,}$/.test(x.id || '')) r = dropFromList(acc, x.id);
+    return r;
+  }, s);
+  document.title = drop(document.title);
+  document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[property="og:title"]').forEach(m => m.content = drop(m.content));
+}
 export function discById(data, id) { return data.disciplines.find(d => d.id === id); }
 export function matches(disc, cls) {
   if (disc.match && disc.match.length) return (cls.tags || []).some(t => disc.match.includes(t));

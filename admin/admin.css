@@ -188,3 +188,11 @@ a.b.b-orange { color: #0d0d0e; }
 .ct-sig img { max-width: 260px; background: #000; border: 1px solid var(--ln); border-radius: 6px; }
 .iban-r { font: 600 13px var(--mono); }
 @media print { .top, .tabs, .savebar, .toast, .row, .st { display: none !important; } body { background: #fff; color: #000; } .ct { border-color: #999; } }
+
+/* Angebot: Disziplin an/aus */
+.big-sw.mini { padding: 6px 12px 6px 6px; gap: 10px; border-radius: 30px; }
+.big-sw.mini b { font-size: 13px; white-space: nowrap; }
+.disc-it.off { border-style: dashed; }
+.disc-it.off > .fld, .disc-it.off > .grid2 { opacity: .45; }
+.warn { margin: 0; padding: 10px 12px; border-left: 3px solid var(--hi); background: rgba(255,227,107,.08); color: var(--tx); font-size: 14px; }
+.pl-row.off { opacity: .4; }

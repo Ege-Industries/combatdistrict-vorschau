@@ -33,7 +33,7 @@ function floorTexture(discs, logo) {
     const a = sideAngle(i), d = discs[i];
     g.save(); g.translate(C + Math.sin(a) * (APO - .78) * k, C + Math.cos(a) * (APO - .78) * k); g.rotate(-a);
     g.fillStyle = d ? d.color : '#fff'; g.font = '400 86px "League Gothic", Impact, sans-serif';
-    g.fillText(`${String(i + 1).padStart(2, '0')}  ${(d ? d.name : '').toUpperCase()}`, 0, 0);
+    if (d) g.fillText(`${String(i + 1).padStart(2, '0')}  ${d.name.toUpperCase()}`, 0, 0);
     g.restore();
     // Linie Mitte→Pfosten
     const p = postAngle(i);
@@ -67,6 +67,7 @@ function bannerTexture(d, i, on) {
   g.fillStyle = on ? d.color : '#07090a'; g.fillRect(0, 0, 1024, 140);
   g.fillStyle = on ? '#050607' : 'rgba(243,247,247,.92)';
   g.font = '400 118px "League Gothic", Impact, sans-serif'; g.textBaseline = 'middle';
+  if (d.filler) { g.fillStyle = 'rgba(93,227,230,.35)'; g.fillText('COMBAT DISTRICT', 26, 76); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
   g.fillText(`${String(i + 1).padStart(2, '0')}`, 26, 76);
   let fs = 118; g.font = `400 ${fs}px "League Gothic", Impact, sans-serif`;
   while (g.measureText(d.name.toUpperCase()).width > 760 && fs > 50) { fs -= 4; g.font = `400 ${fs}px "League Gothic", Impact, sans-serif`; }
@@ -77,6 +78,7 @@ function bannerTexture(d, i, on) {
 }
 
 export function initOctagon({ canvas, section, discs, label, onActive, logo }) {
+  const K = Math.max(1, Math.min(N, discs.length));   // belegte Käfigseiten = Stopps beim Scrollen
   const mob = matchMedia('(max-width: 900px)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mob, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, mob ? 1.25 : 1.5));
@@ -147,7 +149,7 @@ export function initOctagon({ canvas, section, discs, label, onActive, logo }) {
     fence.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaMap: tex, alphaTest: .35 });
     cage.add(fence);
     // oberer gepolsterter Balken mit Banner
-    const d = discs[i] || { name: '', color: '#5de3e6' };
+    const d = discs[i] || { name: '', color: '#5de3e6', filler: true };
     const bTex = [bannerTexture(d, i, false), bannerTexture(d, i, true)];
     const bm = new THREE.MeshStandardMaterial({ map: bTex[0], roughness: .55, emissive: 0xffffff, emissiveMap: bTex[1], emissiveIntensity: 0 });
     const banner = new THREE.Mesh(new THREE.BoxGeometry(SIDE - .3, .48, .16), bm);
@@ -264,9 +266,9 @@ export function initOctagon({ canvas, section, discs, label, onActive, logo }) {
   const lp = new THREE.Vector3();
   function progress() {
     const r = section.getBoundingClientRect(), total = r.height - innerHeight;
-    const p = THREE.MathUtils.clamp(-r.top / Math.max(1, total), 0, 1) * (N - 1);
+    const p = THREE.MathUtils.clamp(-r.top / Math.max(1, total), 0, 1) * (K - 1);
     const i = Math.floor(p), f = p - i;
-    return Math.min(N - 1, i + ss(THREE.MathUtils.clamp((f - .28) / .44, 0, 1)));
+    return Math.min(K - 1, i + ss(THREE.MathUtils.clamp((f - .28) / .44, 0, 1)));
   }
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
 
@@ -293,7 +295,7 @@ export function initOctagon({ canvas, section, discs, label, onActive, logo }) {
     const n = performance.now(), dt = Math.min(1 / 20, Math.max(0, (n - last) / 1000)); last = n; t += dt;
     cur += (target - cur) * (1 - Math.exp(-dt * 7));
     const idx = Math.round(cur);
-    setActive(Math.max(0, Math.min(N - 1, idx)));
+    setActive(Math.max(0, Math.min(K - 1, idx)));
     cage.rotation.y = -cur * TAU / N + Math.sin(t * .3) * .02;
     secPivot.rotation.y = sideAngle(active);
     const pulse = .7 + Math.sin(t * 3) * .3;
@@ -323,7 +325,7 @@ export function initOctagon({ canvas, section, discs, label, onActive, logo }) {
 
   function goTo(i) {
     const r = section.getBoundingClientRect(), total = r.height - innerHeight;
-    const y = scrollY + r.top + (i / (N - 1)) * total + 2;
+    const y = scrollY + r.top + (K > 1 ? i / (K - 1) : 0) * total + 2;
     scrollTo({ top: y, behavior: 'smooth' });
   }
   return { goTo };

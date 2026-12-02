@@ -103,7 +103,7 @@ let DATA = null, PRE = false;
 
   lazy($('#disziplinen'), async () => {
     const { initOctagon } = await import('./octagon.js');
-    const o = initOctagon({ canvas: $('#octaCanvas'), section: $('#disziplinen'), discs: data.disciplines, label: $('#octaLabel'), onActive: i => octaCard(i), logo });
+    const o = initOctagon({ canvas: $('#octaCanvas'), section: $('#disziplinen'), discs: data.disciplines.slice(0, 8), label: $('#octaLabel'), onActive: i => octaCard(i), logo });
     octaGo = o.goTo;
   });
   const q = new URLSearchParams(location.search).get('d');
@@ -220,8 +220,12 @@ function initTapes(d) {
 let octaGo = null, octaData = null, octaCur = -1;
 function initOctaCard(d, booking) {
   octaData = d;
+  // Käfig hat 8 Seiten: weniger Disziplinen = kürzere Scroll-Strecke und passende Überschrift
+  const K = Math.min(8, d.disciplines.length), sec = $('#disziplinen'), em = $('.octa-h em');
+  if (K && K < 8 && sec) { const vh = sec.offsetHeight / innerHeight * 100; sec.style.height = `${100 + (vh - 100) * (K - 1) / 7}vh`; }
+  if (em && K !== 8) em.textContent = K === 1 ? '1 Disziplin.' : `${K} Disziplinen.`;
   const nav = $('#octaNav');
-  nav.innerHTML = d.disciplines.map((x, i) => `<li><button data-i="${i}" style="--c:${x.color}"><i></i>${String(i + 1).padStart(2, '0')}<span> ${esc(x.name)}</span></button></li>`).join('');
+  nav.innerHTML = d.disciplines.slice(0, 8).map((x, i) => `<li><button data-i="${i}" style="--c:${x.color}"><i></i>${String(i + 1).padStart(2, '0')}<span> ${esc(x.name)}</span></button></li>`).join('');
   nav.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (octaGo) octaGo(+b.dataset.i); else octaCard(+b.dataset.i); });
   $('#ocCta').addEventListener('click', e => { e.preventDefault(); booking.prefill({ disc: d.disciplines[octaCur].id }); });
   octaCard(0);
@@ -231,7 +235,7 @@ function octaCard(i) {
   octaCur = i;
   const card = $('#octaCard');
   card.style.setProperty('--dc', x.color);
-  $('#ocIdx').textContent = `${String(i + 1).padStart(2, '0')}/${String(d.disciplines.length).padStart(2, '0')}`;
+  $('#ocIdx').textContent = `${String(i + 1).padStart(2, '0')}/${String(Math.min(8, d.disciplines.length)).padStart(2, '0')}`;
   $('#ocSub').textContent = x.sub || '';
   $('#ocName').textContent = x.name;
   $('#ocTag').textContent = x.tagline || '';

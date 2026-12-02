@@ -52,6 +52,9 @@ $('#tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   $$('#tabs button').forEach(x => x.classList.toggle('on', x === b));
   $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.t));
+  if (b.dataset.t === 'plan') renderPlan();      // neue/umbenannte Disziplinen sofort in der Auswahl
+  if (b.dataset.t === 'heute') renderHeute();
+  if (b.dataset.t === 'fotos') renderFotos();
   if (b.dataset.t === 'anfragen') loadBookings();
   if (b.dataset.t === 'vertraege') loadContracts();
   scrollTo(0, 0);
@@ -81,7 +84,7 @@ const ph = v => !v || /folgt|trägt .* ein|^https:\/\/www\.instagram\.com\/$|^DE
 // ======================================================================
 function renderHeute() {
   const t = now(), today = new Date(t.getFullYear(), t.getMonth(), t.getDate()), tk = key(t);
-  const occ = occurrences(D, today, 14);
+  const occ = occurrences(D, today, 14).filter(o => disc(o.cls.disc).active !== false);
   const byDay = {};
   occ.forEach(o => (byDay[o.key] = byDay[o.key] || []).push(o));
   let html = `<h2>Ausfälle</h2><p class="hint">Fällt ein Kurs aus? Schalter umlegen. Das steht sofort auf der Website: im Plan durchgestrichen, im Laufband und bei der Buchung gesperrt.</p>`;
@@ -129,12 +132,12 @@ function renderHeute() {
 // PLAN
 // ======================================================================
 function renderPlan() {
-  const opts = id => D.disciplines.map(d => `<option value="${d.id}" ${d.id === id ? 'selected' : ''}>${esc(d.name)}</option>`).join('');
+  const opts = id => D.disciplines.map(d => `<option value="${d.id}" ${d.id === id ? 'selected' : ''}>${esc(d.name)}${d.active === false ? ' (nicht im Angebot)' : ''}</option>`).join('');
   let html = `<h2>Trainingsplan</h2><p class="hint">Der feste Wochenplan. Für einzelne Ausfälle bitte den Reiter „Ausfälle“ nehmen. Änderungen hier erst mit „Live schalten“ übernehmen.</p>`;
   for (const dow of ORDER) {
     const list = D.schedule.map((c, i) => ({ c, i })).filter(x => x.c.day === dow).sort((a, b) => hm(a.c.start) - hm(b.c.start));
     html += `<div class="pl-day"><h3>${DAYS_LONG[dow]}</h3>${list.map(({ c, i }) => `
-      <div class="pl-row" data-i="${i}">
+      <div class="pl-row ${disc(c.disc).active === false ? 'off' : ''}" data-i="${i}">
         <input type="time" value="${c.start}" data-f="start" aria-label="Start">
         <input type="time" value="${c.end}" data-f="end" aria-label="Ende">
         <select data-f="disc" aria-label="Disziplin">${opts(c.disc)}</select>
@@ -155,7 +158,7 @@ function renderPlan() {
     const del = e.target.closest('[data-del]');
     if (del) { const c = D.schedule[+del.dataset.del]; if (!confirm(`„${c.title}“ am ${DAYS_LONG[c.day]} ${c.start} löschen?`)) return; D.schedule.splice(+del.dataset.del, 1); renderPlan(); dirty(); return; }
     const add = e.target.closest('[data-add]');
-    if (add) { D.schedule.push({ id: 's' + Math.random().toString(36).slice(2, 8), day: +add.dataset.add, start: '18:00', end: '19:00', disc: D.disciplines[0].id, title: D.disciplines[0].name, level: 'Alle Level' }); renderPlan(); dirty(); }
+    if (add) { D.schedule.push({ id: 's' + Math.random().toString(36).slice(2, 8), day: +add.dataset.add, start: '18:00', end: '19:00', disc: (D.disciplines.find(d => d.active !== false) || D.disciplines[0]).id, title: (D.disciplines.find(d => d.active !== false) || D.disciplines[0]).name, level: 'Alle Level' }); renderPlan(); dirty(); }
   };
 }
 
@@ -210,7 +213,7 @@ function renderFotos() {
       <div class="slot"><div class="im empty"></div><div class="bd"><div class="t">Neues Foto</div><label class="b b-orange b-sm up">+ Hinzufügen<input type="file" accept="image/*" data-newgal></label></div></div>
     </div>
     <h3>Disziplinen</h3><p class="hint">Optional, für die Trainingsseite.</p><div class="slots">
-      ${D.disciplines.map((d, i) => slot(d.name, '', d.photo, `disciplines.${i}.photo`)).join('')}
+      ${D.disciplines.map((d, i) => slot(d.name, d.active === false ? 'nicht im Angebot' : '', d.photo, `disciplines.${i}.photo`)).join('')}
     </div>`;
   const p = $('#p-fotos'); p.innerHTML = html;
   p.onchange = async e => {
@@ -283,6 +286,22 @@ setInterval(() => { if (!$('#app').hidden) loadBookings(); }, 120000);
 // ======================================================================
 const fld = (label, path, val, type = 'text', extra = '') => `<label class="fld"><span>${label}</span>${type === 'area'
   ? `<textarea data-p="${path}" ${extra}>${esc(val ?? '')}</textarea>` : `<input type="${type}" data-p="${path}" value="${esc(val ?? '')}" ${extra}>`}</label>`;
+// Wo steht der Name einer ausgeblendeten Disziplin noch in den Texten?
+let OPEN_DISC = false;
+function nameUsed(d) {
+  const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const terms = [d.name, /^[a-z]{4,}$/.test(d.id || '') ? d.id : null].filter(Boolean).map(x => new RegExp(`(^|[^\\p{L}])${reEsc(x)}($|[^\\p{L}])`, 'iu'));
+  const label = p => p[0] === 'hero' ? 'Startseite oben' : p[0] === 'prices' ? (p[1] === 'plans' ? `Tarif „${D.prices.plans[p[2]].name}“` : 'Preise') : p[0] === 'faq' ? 'Fragen & Antworten'
+    : p[0] === 'about' ? 'Über uns' : p[0] === 'coaches' ? `Coach ${D.coaches[p[1]].name || ''}`.trim() : p[0] === 'launch' ? 'Start (Gründer-Vorteile/Laufband)' : p[0] === 'ticker' ? 'Ausfälle (Laufband)'
+    : p[0] === 'contract' || p[0] === 'legal' ? 'Vertrag & Rechtliches' : p[0] === 'studio' ? 'Öffnungszeiten & Kontakt' : 'Inhalte';
+  // Listen wie „MMA · BOXEN · GRAPPLING“ räumt die Website selbst auf
+  const isMe = x => [d.name, d.id].some(n => n && x.trim().toLowerCase() === n.toLowerCase());
+  const clean = v => v.includes(' · ') ? v.split(' · ').filter(x => !isMe(x)).join(' · ') : v;
+  const out = new Set();
+  const walk = (v, path) => { if (typeof v === 'string') { if (terms.some(r => r.test(clean(v)))) out.add(label(path)); } else if (v && typeof v === 'object') for (const k in v) walk(v[k], [...path, k]); };
+  for (const k of Object.keys(D)) if (!['disciplines', 'schedule', 'cancellations', 'gallery', 'rev'].includes(k)) walk(D[k], [k]);
+  return [...out];
+}
 function renderMehr() {
   const P = D.prices, H = D.hero = D.hero || { pre: {}, post: {} }, C = D.contract = D.contract || {}, LG = D.legal = D.legal || {}, A = D.about = D.about || {};
   const durL = m => +m === 1 ? 'Flex' : `${m} Mon.`;
@@ -310,14 +329,20 @@ function renderMehr() {
     ${(P.extras || []).map((x, i) => `<div class="grid2">${fld('Bezeichnung', `prices.extras.${i}.label`, x.label)}${fld('Preis', `prices.extras.${i}.value`, x.value)}</div>`).join('')}
     <button class="b b-ghost b-sm" id="addExtra">+ Zeile</button>
   </div></details>
-  <details class="sec"><summary>Disziplinen</summary><div class="sec-b">
-    <p class="hint">Genau 8 Disziplinen passen auf die 8 Seiten des 3D-Käfigs.</p>
-    ${D.disciplines.map((d, i) => `<div class="list-it"><div class="row"><input type="color" value="${esc(d.color)}" data-p="disciplines.${i}.color" style="width:46px;padding:2px"><b style="font:400 26px var(--disp);text-transform:uppercase">${esc(d.name)}</b></div>
+  <details class="sec"${OPEN_DISC ? ' open' : ''}><summary>Angebot & Disziplinen</summary><div class="sec-b">
+    <p class="hint">Was bietet ihr an? Schalter aus = verschwindet auf der ganzen Website (3D-Käfig, Training, Kurszeiten, Probetraining), samt Kursen im Plan. Die Reihenfolge hier ist die Reihenfolge auf der Website. Im 3D-Käfig ist Platz für 8. In Laufband-Listen („MMA · BOXEN · …“) verschwindet der Name automatisch.</p>
+    <p class="hint"><b>${D.disciplines.filter(d => d.active !== false).length}</b> im Angebot${D.disciplines.filter(d => d.active !== false).length > 8 ? ' · im Käfig stehen die ersten 8, auf der Trainingsseite alle' : ''}</p>
+    ${D.disciplines.map((d, i) => { const on = d.active !== false, n = D.schedule.filter(c => c.disc === d.id).length, w = on ? [] : nameUsed(d);
+      return `<div class="list-it disc-it ${on ? '' : 'off'}"><div class="row"><input type="color" value="${esc(d.color)}" data-p="disciplines.${i}.color" style="width:46px;padding:2px"><b style="font:400 26px var(--disp);text-transform:uppercase">${esc(d.name)}</b><span class="sp"></span>
+        <label class="big-sw mini"><input type="checkbox" data-dact="${i}" ${on ? 'checked' : ''}><span class="k"></span><span><b>${on ? 'Bieten wir an' : 'Nicht im Angebot'}</b></span></label></div>
+      ${on ? '' : `<p class="warn">Auf der Website ausgeblendet${n ? `, ebenso ${n} ${n === 1 ? 'Kurs' : 'Kurse'} im Plan` : ''}.${w.length ? ` Der Name steht noch in: <b>${w.map(esc).join(', ')}</b>. Bitte dort anpassen.` : ''}</p>`}
       <div class="grid2">${fld('Name', `disciplines.${i}.name`, d.name)}${fld('Unterzeile', `disciplines.${i}.sub`, d.sub)}</div>
       ${fld('Leitsatz', `disciplines.${i}.tagline`, d.tagline)}
       ${fld('Text', `disciplines.${i}.text`, d.text, 'area')}
       ${fld('Punkte (eine Zeile = ein Punkt)', `disciplines.${i}.points`, (d.points || []).join('\n'), 'area', 'data-lines')}
-      <div class="grid2">${fld('Für (mit Komma getrennt)', `disciplines.${i}.for`, (d.for || []).join(', '), 'text', 'data-csv')}${fld('Intensität 1–5', `disciplines.${i}.intensity`, d.intensity, 'number', 'min="1" max="5" data-num')}</div></div>`).join('')}
+      <div class="grid2">${fld('Für (mit Komma getrennt)', `disciplines.${i}.for`, (d.for || []).join(', '), 'text', 'data-csv')}${fld('Intensität 1–5', `disciplines.${i}.intensity`, d.intensity, 'number', 'min="1" max="5" data-num')}</div>
+      <div class="row"><button class="b b-ghost b-sm" data-dmv="${i}" data-dir="-1" ${i ? '' : 'disabled'}>↑ Nach oben</button><button class="b b-ghost b-sm" data-dmv="${i}" data-dir="1" ${i < D.disciplines.length - 1 ? '' : 'disabled'}>↓ Nach unten</button><span class="sp"></span><button class="b b-red b-sm" data-ddel="${i}">Löschen</button></div></div>`; }).join('')}
+    <button class="b b-ghost" id="addDisc">+ Disziplin</button>
   </div></details>
   <details class="sec"><summary>Gründer & Coaches</summary><div class="sec-b">
     <p class="hint">Fotos im Reiter „Fotos“. Qualifikationen als Zeilen „Titel: Wert“, z. B. „Lizenz: B-Trainer Kickboxen“.</p>
@@ -377,13 +402,38 @@ function renderMehr() {
     if (el.hasAttribute('data-stats')) v = v.split('\n').map(l => { const [k, ...r] = l.split(':'); return { k: k.trim(), v: r.join(':').trim() }; }).filter(s => s.k);
     setP(path, v); dirty();
   };
-  p.onchange = e => { const inp = e.target; if (inp.tagName === 'SELECT' && inp.dataset.p) { setP(inp.dataset.p, inp.value); dirty(); } };
+  p.onchange = e => {
+    const inp = e.target;
+    if (inp.dataset.dact !== undefined) {
+      const d = D.disciplines[+inp.dataset.dact];
+      if (!inp.checked && D.disciplines.filter(x => x.active !== false).length < 2) { inp.checked = true; toast('Mindestens eine Disziplin muss im Angebot bleiben.', true); return; }
+      d.active = inp.checked; OPEN_DISC = true; renderMehr(); renderPlan(); renderHeute(); renderFotos(); dirty(); return;
+    }
+    if (inp.tagName === 'SELECT' && inp.dataset.p) { setP(inp.dataset.p, inp.value); dirty(); }
+  };
   p.onclick = async e => {
     const t = e.target;
     const hd = t.closest('[data-hd]');
     if (hd) { const h = D.studio.hours[+hd.dataset.hd], dw = +hd.dataset.dw; h.days = h.days.includes(dw) ? h.days.filter(x => x !== dw) : [...h.days, dw].sort(); renderMehr(); dirty(); return; }
     const fl = t.closest('[data-flag]');
     if (fl) { const pl = D.prices.plans[+fl.dataset.i], k = fl.dataset.flag; if (k === 'featured') D.prices.plans.forEach(x => x.featured = false); pl[k] = !pl[k]; renderMehr(); dirty(); return; }
+    const dmv = t.closest('[data-dmv]');
+    if (dmv) { const i = +dmv.dataset.dmv, j = i + +dmv.dataset.dir, L = D.disciplines; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; OPEN_DISC = true; renderMehr(); renderFotos(); dirty(); return; }
+    const ddel = t.closest('[data-ddel]');
+    if (ddel) {
+      const i = +ddel.dataset.ddel, d = D.disciplines[i], cls = D.schedule.filter(c => c.disc === d.id);
+      if (D.disciplines.filter(x => x.active !== false && x !== d).length < 1) { toast('Mindestens eine Disziplin muss im Angebot bleiben.', true); return; }
+      if (!confirm(`„${d.name}“ löschen?${cls.length ? ` Die ${cls.length} ${cls.length === 1 ? 'Kurs' : 'Kurse'} im Plan werden mit gelöscht.` : ''}\n\nNur ausblenden geht mit dem Schalter „Bieten wir an“.`)) return;
+      const ids = new Set(cls.map(c => c.id));
+      D.disciplines.splice(i, 1); D.schedule = D.schedule.filter(c => !ids.has(c.id)); D.cancellations = (D.cancellations || []).filter(c => !ids.has(c.classId));
+      OPEN_DISC = true; renderAll(); dirty(); return;
+    }
+    if (t.id === 'addDisc') {
+      const used = new Set(D.disciplines.map(d => d.color)), pal = ['#5de3e6', '#ff4d3d', '#ffe36b', '#3fe08f', '#ff9ad5', '#9b8cff', '#ff9f43', '#7fe7ff'];
+      D.disciplines.push({ id: 'd' + Date.now().toString(36), name: 'Neue Disziplin', sub: '', color: pal.find(c => !used.has(c)) || '#5de3e6', tagline: '', text: '', points: [], for: ['Anfänger'], intensity: 3, photo: '', active: true });
+      OPEN_DISC = true; renderMehr(); renderFotos(); dirty();
+      const its = $$('#p-mehr .disc-it'); its[its.length - 1]?.scrollIntoView({ block: 'center' }); return;
+    }
     if (t.id === 'addPlan') { D.prices.plans.push({ id: 'p' + Date.now().toString(36), name: 'Neuer Tarif', desc: '', features: [], prices: {}, founding: {}, featured: false, kids: false }); renderMehr(); dirty(); return; }
     if (t.dataset.delplan !== undefined) { if (confirm('Tarif löschen?')) { D.prices.plans.splice(+t.dataset.delplan, 1); renderMehr(); dirty(); } return; }
     if (t.id === 'addExtra') { (D.prices.extras = D.prices.extras || []).push({ label: '', value: '' }); renderMehr(); dirty(); return; }

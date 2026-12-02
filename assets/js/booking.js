@@ -128,7 +128,7 @@ export function initBooking(data, { bell } = {}) {
   step(1);
   return {
     prefill(o) {
-      if (o.disc) setDisc(o.disc, o);
+      if (o.disc && data.disciplines.some(x => x.id === o.disc)) setDisc(o.disc, o);
       document.getElementById('probetraining').scrollIntoView({ behavior: 'smooth' });
     }
   };
